@@ -1,0 +1,44 @@
+/* Custom font stack */
+body {
+    font-family: 'Inter', sans-serif;
+    /* Sets the default background color for the overall look */
+    background-color: #0f172a; 
+}
+
+/* Helper class to hide pages */
+.page {
+    display: none;
+}
+
+/* Class to show the active page */
+.page.active {
+    display: block;
+}
+
+/* Custom utility for clamping text to 3 lines (used on movie overview) */
+.clamp-3 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+}
+
+/* New CSS to make the movie cards look better */
+.movie-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover effect for a professional look */
+.movie-card:hover {
+    transform: translateY(-4px); /* Lifts the card */
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.5), 0 4px 6px rgba(0, 0, 0, 0.2); /* Stronger shadow */
+}
+
+/* --- NEW: Backdrop Filter for Modal Compatibility --- */
+/* This rule targets the overview modal overlay to achieve the blur effect */
+#overview-modal {
+    /* Manual inclusion for maximum browser compatibility (Safari, Chrome) */
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px); 
+}
