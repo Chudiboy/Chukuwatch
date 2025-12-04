@@ -1,8 +1,27 @@
-/* Custom font stack */
+/* 1. KEYFRAMES: Defines the movement of the gradient (Unchanged) */
+@keyframes gradient {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* 2. BODY STYLES: Applies the new dark gradient */
 body {
+    /* Custom font stack */
     font-family: 'Inter', sans-serif;
-    /* Sets the default background color for the overall look */
-    background-color: #0f172a; 
+    
+    /* NEW DARKER PALETTE: Deep Charcoal, Dark Violet, Deep Indigo */
+    background: linear-gradient(-45deg, #100f1c, #180436, #2c0a6b, #4a148c, #2c0a6b);
+    
+    /* Size and Animation */
+    background-size: 400% 400%; 
+    animation: gradient 15s ease infinite; 
 }
 
 /* Helper class to hide pages */
@@ -31,14 +50,12 @@ body {
 
 /* Hover effect for a professional look */
 .movie-card:hover {
-    transform: translateY(-4px); /* Lifts the card */
-    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.5), 0 4px 6px rgba(0, 0, 0, 0.2); /* Stronger shadow */
+    transform: translateY(-4px); 
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.5), 0 4px 6px rgba(0, 0, 0, 0.2); 
 }
 
-/* --- NEW: Backdrop Filter for Modal Compatibility --- */
-/* This rule targets the overview modal overlay to achieve the blur effect */
+/* Backdrop Filter for Modal Compatibility */
 #overview-modal {
-    /* Manual inclusion for maximum browser compatibility (Safari, Chrome) */
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px); 
 }

@@ -541,7 +541,7 @@ const renderSearchResults = async (movies) => {
         
         if (!currentUser) {
             prompt.innerHTML = `
-                <p class="text-lg">You must be logged in to see the community reviews.</p>
+                <p class="text-lg">You must be logged in to see community reviews.</p>
                 <button class="mt-4 bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 nav-link" data-page="login">Go to Login</button>
             `;
             return;
@@ -550,10 +550,19 @@ const renderSearchResults = async (movies) => {
         const allMovies = JSON.parse(localStorage.getItem('movies'));
         const allUsers = JSON.parse(localStorage.getItem('users')); 
 
-        const allWatchedReviews = allMovies.filter(m => m.status === 'watched');
+        // 1. Get a list of the UNIQUE Movie IDs the current user has watched (e.g., [100, 200])
+        const myUniqueWatchedIds = [...new Set(allMovies
+            .filter(m => m.userId === currentUser.id && m.status === 'watched')
+            .map(m => m.id))];
+
+        // 2. Filter ALL movie entries to only include those that are reviews AND whose ID is in the user's watched list.
+        const allWatchedReviews = allMovies.filter(reviewEntry => {
+            return reviewEntry.status === 'watched' && 
+                   myUniqueWatchedIds.includes(reviewEntry.id);
+        });
 
         if (allWatchedReviews.length === 0) {
-            prompt.innerHTML = '<p class="text-lg">No movies have been logged yet.</p>';
+            prompt.innerHTML = '<p class="text-lg">Log a film to your watched list first to see related community reviews!</p>';
             return;
         }
 
@@ -566,7 +575,6 @@ const renderSearchResults = async (movies) => {
                 : 'https://via.placeholder.com/500x750.png?text=No+Image';
             
             const starCount = movie.rating || 0;
-            // Changed star color to yellow-300 for a brighter contrast on the dark background
             const stars = `<span class="text-yellow-300">${'★'.repeat(starCount)}</span>${'☆'.repeat(5 - starCount)}`;
 
             container.innerHTML += `
