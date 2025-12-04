@@ -450,11 +450,16 @@ const renderSearchResults = async (movies) => {
 
         showModal('Success!', `"${title}" was added to your watchlist.`);
         
-        // Disable button
-        button.textContent = 'Added to Watchlist';
-        button.disabled = true;
-        button.classList.remove('bg-green-500', 'hover:bg-green-600');
-        button.classList.add('bg-gray-600', 'text-gray-400', 'cursor-not-allowed');
+        // ===================================================================
+        // FIX: Force the rendering of the search page to refresh the button state
+        // ===================================================================
+        fetchTrendingMovies(); 
+        
+        // NOTE: We no longer need the following lines because fetchTrendingMovies() handles the update:
+        // button.textContent = 'Added to Watchlist';
+        // button.disabled = true;
+        // button.classList.remove('bg-green-500', 'hover:bg-green-600');
+        // button.classList.add('bg-gray-600', 'text-gray-400', 'cursor-not-allowed');
     };
 
     // --- Logic for "My Watchlist" Page ---
